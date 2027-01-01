@@ -1,0 +1,6 @@
+{
+  "name": "Archive Studio",
+  "description": "Modern glassmorphism binary archive manager, hex/bytecode inspector, text editor, and encrypted local vault for Android.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
