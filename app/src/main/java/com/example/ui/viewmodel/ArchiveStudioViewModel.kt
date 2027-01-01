@@ -200,7 +200,11 @@ class ArchiveStudioViewModel(application: Application) : AndroidViewModel(applic
 
     fun pickOutputTreeUri(uri: Uri) {
         selectedTreeUri = uri
-        val name = repository.resolveDisplayName(uri) ?: "Selected SAF Folder"
+        runCatching { repository.takePersistablePermission(uri) }
+        val name = runCatching { repository.resolveDisplayName(uri) }
+            .getOrNull()
+            ?.takeIf { it.isNotBlank() }
+            ?: "Selected SAF Folder"
         _opState.update { it.copy(selectedOutputName = name) }
         appendLog("Output folder set to: $name", LogLevel.INFO)
     }

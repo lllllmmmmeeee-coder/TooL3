@@ -1,6 +1,7 @@
 package com.example.data.archive
 
 import android.content.Context
+import android.content.Intent
 import android.net.Uri
 import android.provider.OpenableColumns
 import androidx.documentfile.provider.DocumentFile
@@ -70,6 +71,7 @@ class WorkspaceRepository(private val context: Context) {
     }
 
     fun copyUriToWorkspace(uri: Uri, targetFolder: File = importsDir): File {
+        takePersistablePermission(uri)
         val displayName = resolveDisplayName(uri) ?: "imported_${System.currentTimeMillis()}.bin"
         val safeName = displayName.replace(Regex("[^a-zA-Z0-9._-]"), "_")
         val dest = File(targetFolder, safeName)
@@ -80,7 +82,8 @@ class WorkspaceRepository(private val context: Context) {
     }
 
     fun exportFileToTree(sourceFile: File, treeUri: Uri, mimeType: String = "application/octet-stream"): Boolean {
-        val tree = DocumentFile.fromTreeUri(context, treeUri) ?: return false
+        takePersistablePermission(treeUri)
+        val tree = runCatching { DocumentFile.fromTreeUri(context, treeUri) }.getOrNull() ?: return false
         tree.findFile(sourceFile.name)?.delete()
         val created = tree.createFile(mimeType, sourceFile.name) ?: return false
         context.contentResolver.openOutputStream(created.uri)?.use { out ->
@@ -90,6 +93,7 @@ class WorkspaceRepository(private val context: Context) {
     }
 
     fun resolveDisplayName(uri: Uri): String? {
+        takePersistablePermission(uri)
         if (uri.scheme == "content") {
             context.contentResolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)?.use { cursor ->
                 if (cursor.moveToFirst()) {
@@ -152,5 +156,15 @@ class WorkspaceRepository(private val context: Context) {
                     sha256Preview = hash
                 )
             } ?: emptyList()
+    }
+
+    fun takePersistablePermission(uri: Uri) {
+        runCatching {
+            context.contentResolver.takePersistableUriPermission(
+                uri,
+                Intent.FLAG_GRANT_READ_URI_PERMISSION or
+                        Intent.FLAG_GRANT_WRITE_URI_PERMISSION
+            )
+        }
     }
 }

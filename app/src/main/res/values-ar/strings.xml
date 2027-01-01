@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">أرشيف ستوديو</string>
+    <string name="app_subtitle">مدير ومحرر الأرشيف الثنائي</string>
+
+    <!-- Splash -->
+    <string name="splash_loading">جارٍ التحميل…</string>
+    <string name="splash_tagline">أرشيفك. بلمسة واحدة.</string>
+
+    <!-- Home -->
+    <string name="home_modules">وحدات الاستوديو</string>
+    <string name="home_ready">جاهز</string>
+
+    <!-- Tools -->
+    <string name="tool_read_archive">قراءة الأرشيف</string>
+    <string name="tool_read_archive_sub">فحص واستخراج الملفات</string>
+
+    <string name="tool_write_archive">كتابة الأرشيف</string>
+    <string name="tool_write_archive_sub">حزم مجلد إلى ‎.astd‎ أو ‎.zip‎</string>
+
+    <string name="tool_rebuild_archive">إعادة بناء الأرشيف</string>
+    <string name="tool_rebuild_archive_sub">دمج التعديلات وإعادة التجميع</string>
+
+    <string name="tool_protect_archive">حماية الأرشيف</string>
+    <string name="tool_protect_archive_sub">تشفير AES‏، XOR، أو تبديل الكتل</string>
+
+    <string name="tool_custom_archive">أرشيف مخصص</string>
+    <string name="tool_custom_archive_sub">إصدار وتخطيط مخصص</string>
+
+    <string name="tool_asset_customizer">تخصيص الأصول</string>
+    <string name="tool_asset_customizer_sub">إعدادات الملف التعريفي والبيانات</string>
+
+    <string name="tool_advanced_customizer">التخصيص المتقدم</string>
+    <string name="tool_advanced_customizer_sub">المحاذاة وقواعد الدُفعات</string>
+
+    <string name="tool_bytecode_editor">محرر البايت كود</string>
+    <string name="tool_bytecode_editor_sub">محرر سداسي وASCII للثنائيات</string>
+
+    <string name="tool_text_editor">محرر النصوص</string>
+    <string name="tool_text_editor_sub">تحرير JSON وXML والإعدادات</string>
+
+    <string name="tool_vault">الخزنة</string>
+    <string name="tool_vault_sub">خزنة ملفات محلية بتشفير AES</string>
+
+    <string name="tool_cleanup">التنظيف</string>
+    <string name="tool_cleanup_sub">إدارة مساحة العمل</string>
+
+    <!-- Operation Screen -->
+    <string name="op_input">الإدخال</string>
+    <string name="op_output">الإخراج</string>
+    <string name="op_select_file">اختيار ملف</string>
+    <string name="op_output_folder">مجلد الإخراج</string>
+    <string name="op_passphrase">كلمة المرور (إن كان مشفراً)</string>
+    <string name="op_output_base_name">اسم الملف الناتج</string>
+    <string name="op_start">بدء</string>
+    <string name="op_resume">استئناف</string>
+    <string name="op_pause">إيقاف مؤقت</string>
+    <string name="op_cancel">إلغاء</string>
+    <string name="op_ready">جاهز</string>
+    <string name="op_running">جارٍ التنفيذ…</string>
+    <string name="op_paused">متوقف مؤقتاً</string>
+    <string name="op_cancelled">تم الإلغاء</string>
+    <string name="op_done">تم</string>
+    <string name="op_error">خطأ</string>
+    <string name="op_no_file">لم يُختر ملف</string>
+    <string name="op_workspace">مساحة التطبيق</string>
+
+    <!-- Common actions -->
+    <string name="action_back">رجوع</string>
+    <string name="action_delete">حذف</string>
+    <string name="action_confirm">تأكيد</string>
+    <string name="action_cancel">إلغاء</string>
+    <string name="action_save">حفظ</string>
+    <string name="action_load">تحميل</string>
+    <string name="action_export">تصدير</string>
+    <string name="action_refresh">تحديث</string>
+
+    <!-- Editors -->
+    <string name="editor_hex_offset">الإزاحة</string>
+    <string name="editor_hex_value">القيمة</string>
+    <string name="editor_text_hint">اكتب النص هنا…</string>
+    <string name="editor_json_invalid">JSON غير صالح</string>
+    <string name="editor_json_valid">JSON صالح</string>
+    <string name="editor_format">تنسيق</string>
+
+    <!-- Vault -->
+    <string name="vault_encrypt">تشفير إلى الخزنة</string>
+    <string name="vault_decrypt">فك التشفير من الخزنة</string>
+    <string name="vault_delete">إزالة من الخزنة</string>
+    <string name="vault_empty">الخزنة فارغة</string>
+    <string name="vault_sha">SHA-256</string>
+
+    <!-- Cleanup -->
+    <string name="cleanup_unpacked">الملفات المستخرجة</string>
+    <string name="cleanup_edited">التعديلات المؤقتة</string>
+    <string name="cleanup_output">الأرشيفات الناتجة</string>
+    <string name="cleanup_imports">الملفات المستوردة</string>
+    <string name="cleanup_vault">الخزنة المشفرة</string>
+    <string name="cleanup_samples">العينات التجريبية</string>
+    <string name="cleanup_delete_confirm">هل تريد حذف هذا المجلد؟</string>
+    <string name="cleanup_cleared">تم تنظيف المجلد</string>
+
+    <!-- Settings (optional) -->
+    <string name="settings_title">الإعدادات</string>
+    <string name="settings_language">اللغة</string>
+    <string name="settings_language_ar">العربية</string>
+    <string name="settings_language_en">English</string>
+    <string name="settings_about">حول التطبيق</string>
+</resources>
